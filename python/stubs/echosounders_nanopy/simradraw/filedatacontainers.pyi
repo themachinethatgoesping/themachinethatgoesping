@@ -38,7 +38,7 @@ class SimradRawDatagramContainer_Header_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -114,7 +114,7 @@ class SimradRawDatagramContainer_Header:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -190,7 +190,7 @@ class SimradRawDatagramContainer_Unknown_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -266,7 +266,7 @@ class SimradRawDatagramContainer_Unknown:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -342,7 +342,7 @@ class SimradRawDatagramContainer_MRU0_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -418,7 +418,7 @@ class SimradRawDatagramContainer_MRU0:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -494,7 +494,7 @@ class SimradRawDatagramContainer_TAG0_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -570,7 +570,7 @@ class SimradRawDatagramContainer_TAG0:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -646,7 +646,7 @@ class SimradRawDatagramContainer_FIL1_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -722,7 +722,7 @@ class SimradRawDatagramContainer_FIL1:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -798,7 +798,7 @@ class SimradRawDatagramContainer_RAW3_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -874,7 +874,7 @@ class SimradRawDatagramContainer_RAW3:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -950,7 +950,7 @@ class SimradRawDatagramContainer_RAW3_skipped_data_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -1026,7 +1026,7 @@ class SimradRawDatagramContainer_RAW3_skipped_data:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -1102,7 +1102,7 @@ class SimradRawDatagramContainer_XML0_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -1178,7 +1178,7 @@ class SimradRawDatagramContainer_XML0:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -1254,7 +1254,7 @@ class SimradRawDatagramContainer_NME0_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -1330,7 +1330,7 @@ class SimradRawDatagramContainer_NME0:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -1406,7 +1406,7 @@ class SimradRawDatagramContainer_Variant_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -1482,7 +1482,7 @@ class SimradRawDatagramContainer_Variant:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -1558,7 +1558,7 @@ class SimradRawDatagramContainer_Variant_skipped_data_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -1634,7 +1634,7 @@ class SimradRawDatagramContainer_Variant_skipped_data:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer

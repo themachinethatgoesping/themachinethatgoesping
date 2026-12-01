@@ -90,6 +90,7 @@ class I_Raytracer:
     def trace_swath(self, sample_numbers: "xt::xtensor_container_xt_uvector<unsignedint_xsimd_aligned_allocator<unsignedint_16ul >, 2ul, (xt::layout_type)1, xt::xtensor_expression_tag>", sampling_time: float, sampling_time_offset: float, alongtrack_angle: "xt::xtensor_container_xt_uvector<float_xsimd_aligned_allocator<float_16ul >, 1ul, (xt::layout_type)1, xt::xtensor_expression_tag>", crosstrack_angles: "xt::xtensor_container_xt_uvector<float_xsimd_aligned_allocator<float_16ul >, 1ul, (xt::layout_type)1, xt::xtensor_expression_tag>", mp_cores: int = 1) -> themachinethatgoesping.algorithms_nanopy.geoprocessing.datastructures.RaytraceResults_2:
         """
         Trace the sample locations of a multiple beams in a swath.
+
         Note: a 2d Array for sample numbers is expected where the first
               dimension is the beam and the
         second dimension is the sample number. The beam dimension must be the
@@ -111,6 +112,7 @@ class I_Raytracer:
     def trace_swath(self, first_sample_number: int, number_of_samples: int, sample_step: int, sampling_time: float, sampling_time_offset: float, alongtrack_angles: "xt::xtensor_container_xt_uvector<float_xsimd_aligned_allocator<float_16ul >, 1ul, (xt::layout_type)1, xt::xtensor_expression_tag>", crosstrack_angles: "xt::xtensor_container_xt_uvector<float_xsimd_aligned_allocator<float_16ul >, 1ul, (xt::layout_type)1, xt::xtensor_expression_tag>", mp_cores: int = 1) -> themachinethatgoesping.algorithms_nanopy.geoprocessing.datastructures.RaytraceResults_2:
         """
         Trace the sample locations of a multiple beams in a swath.
+
         Note: The number of beams is controlled by the dimension of
               crosstrack_angles
 

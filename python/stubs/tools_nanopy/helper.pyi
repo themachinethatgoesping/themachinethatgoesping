@@ -371,8 +371,9 @@ def get_index_downsampling(data: Annotated[NDArray[numpy.float32], dict(shape=(N
     Returns:
         xt::xtensor_size_t_1 containing indices of values to keep
 
-    @note The data must be sorted in ascending order. Behavior is
-    undefined for unsorted input.
+    Note:
+        The data must be sorted in ascending order. Behavior is undefined
+        for unsorted input.
     """
 
 @overload
@@ -409,9 +410,10 @@ def get_value_downsampling(data: Annotated[NDArray[numpy.float32], dict(shape=(N
 
     Returns:
         xt::xtensor_value_type_1 containing the downsampled values at
-           exact intervals, where value_type is determined from the input
-           container (e.g., float for vector_float)
+        exact intervals, where value_type is determined from the input
+        container (e.g., float for vector_float)
 
-    @note The data must be sorted in ascending order. Behavior is
-    undefined for unsorted input.
+    Note:
+        The data must be sorted in ascending order. Behavior is undefined
+        for unsorted input.
     """

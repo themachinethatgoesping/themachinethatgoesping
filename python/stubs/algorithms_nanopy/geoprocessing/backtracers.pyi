@@ -137,7 +137,7 @@ class I_Backtracer:
 
         Returns:
             datastructures::SampleDirectionsRange_2, shape is
-                           (y_coordinates.size(), z_coordinates.size())
+            (y_coordinates.size(), z_coordinates.size())
         """
 
     def lookup(self, wci: Annotated[NDArray[numpy.float32], dict(order='C')], beam_reference_directions: themachinethatgoesping.algorithms_nanopy.geoprocessing.datastructures.SampleDirectionsRange_1, beam_reference_sample_numbers: Sequence[int], target_directions: themachinethatgoesping.algorithms_nanopy.geoprocessing.datastructures.SampleDirectionsRange_2, wci_first_sample_number: int, wci_sample_number_step: int = 1, mp_cores: int = 1) -> Annotated[NDArray[numpy.float32], dict(order='C')]: ...

@@ -75,7 +75,8 @@ def get_sample_numbers_plus_half(first_sample_nr: int, last_sample_nr: int, step
     Returns:
         A 1D tensor of sample numbers incremented by half.
 
-    @note The template parameter must be a 1D tensor.
+    Note:
+        The template parameter must be a 1D tensor.
     """
 
 @overload

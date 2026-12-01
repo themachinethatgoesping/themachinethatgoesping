@@ -1633,6 +1633,7 @@ class Position(S7KDatagram):
         """
         Get the latitude in degrees (only meaningful for geographical
         coordinates).
+
         Returns:
             latitude_or_northing converted from radians to degrees.
         """
@@ -1641,6 +1642,7 @@ class Position(S7KDatagram):
         """
         Get the longitude in degrees (only meaningful for geographical
         coordinates).
+
         Returns:
             longitude_or_easting converted from radians to degrees.
         """

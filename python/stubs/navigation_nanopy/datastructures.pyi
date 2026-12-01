@@ -209,6 +209,7 @@ class Geolocation:
     def __init__(self, z: float, rotation: themachinethatgoesping.tools_nanopy.rotationfunctions.Rotation) -> None:
         """
         Construct a new Geolocation object from a Rotation
+
         Args:
             z: in m, positive downwards
             rotation: orientation of the location

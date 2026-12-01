@@ -331,6 +331,7 @@ class o_S7KDatagramIdentifier:
 def datagram_type_to_string(datagram_type: t_S7KDatagramIdentifier) -> str:
     """
     Convert a record type identifier to a descriptive name.
+
     Args:
         value: Record type identifier.
 
@@ -342,6 +343,7 @@ def datagram_type_to_string(datagram_type: t_S7KDatagramIdentifier) -> str:
 def S7KDatagram_type_from_string(value: str) -> t_S7KDatagramIdentifier:
     """
     Parse a record type identifier from its string representation.
+
     Args:
         value: String containing either the decimal record number (e.g.
                "7027") or the record name (e.g. "RawDetectionData").

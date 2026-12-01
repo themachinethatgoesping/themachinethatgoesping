@@ -64,9 +64,8 @@ class NMEA_Base:
 
 class NMEA_ZDA(NMEA_Base):
     """
-    The NMEA ZDA datagram contains the universal time code (UTC),
-     get_day, get_month, get_year
-    and local time zone offsets.
+    The NMEA ZDA datagram contains the universal time code (UTC), get_day,
+    get_month, get_year and local time zone offsets.
     """
 
     def __init__(self, nmea_base: NMEA_Base, check: bool = True) -> None:
@@ -101,7 +100,7 @@ class NMEA_ZDA(NMEA_Base):
     def to_date_string(self, format: str = '%z__%d-%m-%Y__%H:%M:%S') -> str:
         """
         Convert the datagram into a date time string
-               Note: this function uses to_timestamp()
+        Note: this function uses to_timestamp()
 
         Args:
             format: Format string (see
@@ -331,8 +330,8 @@ class NMEA_VHW(NMEA_Base):
 class NMEA_RMC(NMEA_Base):
     """
     The NMEA RMC datagram contains time, date, position, course and speed
-     data. Typically
-    received from a global navigation satellite system (GNSS device).
+    data. Typically received from a global navigation satellite system
+    (GNSS device).
     """
 
     def __init__(self, nmea_base: NMEA_Base, check: bool = True) -> None:
@@ -375,7 +374,7 @@ class NMEA_RMC(NMEA_Base):
     def to_date_string(self, format: str = '%z__%d-%m-%Y__%H:%M:%S') -> str:
         """
         Convert the datagram into a date time string
-               Note: this function uses to_timestamp()
+        Note: this function uses to_timestamp()
 
         Args:
             format: Format string (see
@@ -477,8 +476,7 @@ class NMEA_HDT(NMEA_Base):
 class NMEA_GLL(NMEA_Base):
     """
     The NMEA GLL datagram contains time, position, and status. Typically
-     received from
-    a global navigation satellite system (GNSS device).
+    received from a global navigation satellite system (GNSS device).
     """
 
     def __init__(self, nmea_base: NMEA_Base, check: bool = True) -> None:
@@ -541,8 +539,7 @@ class NMEA_GLL(NMEA_Base):
 class NMEA_GGA(NMEA_Base):
     """
     The NMEA GGA datagram contains time, position, and fix. Typically
-     received from
-    a global navigation satellite system (GNSS device).
+    received from a global navigation satellite system (GNSS device).
     """
 
     def __init__(self, nmea_base: NMEA_Base, check: bool = True) -> None:

@@ -83,6 +83,7 @@ class Rotation:
     def from_ypr(yaw: float, pitch: float, roll: float, input_in_degrees: bool = True) -> Rotation:
         """
         Build a Rotation from yaw, pitch and roll.
+
         Args:
             yaw: rotation around z (down) [deg or rad].
             pitch: rotation around y (starboard) [deg or rad].
@@ -99,6 +100,7 @@ class Rotation:
     def from_ypr(ypr: Sequence[float], input_in_degrees: bool = True) -> Rotation:
         """
         Build a Rotation from a {yaw, pitch, roll} array.
+
         Args:
             ypr: array containing {yaw, pitch, roll}.
             input_in_degrees: if true (default) inputs are degrees, otherwise
@@ -113,6 +115,7 @@ class Rotation:
     def from_rpy(roll: float, pitch: float, yaw: float, input_in_degrees: bool = True) -> Rotation:
         """
         Build a Rotation from roll, pitch and yaw.
+
         Args:
             roll: rotation around x (forward) [deg or rad].
             pitch: rotation around y (starboard) [deg or rad].
@@ -129,6 +132,7 @@ class Rotation:
     def from_rpy(rpy: Sequence[float], input_in_degrees: bool = True) -> Rotation:
         """
         Build a Rotation from a {roll, pitch, yaw} array.
+
         Args:
             rpy: array containing {roll, pitch, yaw}.
             input_in_degrees: if true (default) inputs are degrees, otherwise
@@ -141,6 +145,7 @@ class Rotation:
     def ypr(self, output_in_degrees: bool = True) -> list[float]:
         """
         Extract yaw, pitch and roll from the rotation.
+
         Args:
             output_in_degrees: if true (default) the output is in degrees,
                                otherwise radians.
@@ -152,6 +157,7 @@ class Rotation:
     def rpy(self, output_in_degrees: bool = True) -> list[float]:
         """
         Extract roll, pitch and yaw from the rotation.
+
         Args:
             output_in_degrees: if true (default) the output is in degrees,
                                otherwise radians.
@@ -163,6 +169,7 @@ class Rotation:
     def wxyz(self) -> list[float]:
         """
         Get the raw quaternion coefficients as {w, x, y, z}.
+
         Returns:
             array containing {w, x, y, z}.
         """
@@ -171,6 +178,7 @@ class Rotation:
     def rotate(self, x: float, y: float, z: float) -> list[float]:
         """
         Rotate a single 3D vector by this rotation.
+
         Args:
             x: x component (forward).
             y: y component (starboard).
@@ -184,6 +192,7 @@ class Rotation:
     def rotate(self, xyz: Sequence[float]) -> list[float]:
         """
         Rotate a single 3D vector by this rotation.
+
         Args:
             xyz: the {x, y, z} vector to rotate.
 
@@ -196,6 +205,7 @@ class Rotation:
         """
         Rotate (compose with) another rotation: apply this rotation to
         ``rotation.``
+
         Args:
             rotation: the rotation to be rotated.
 
@@ -339,6 +349,7 @@ class RotationD:
     def from_ypr(yaw: float, pitch: float, roll: float, input_in_degrees: bool = True) -> RotationD:
         """
         Build a Rotation from yaw, pitch and roll.
+
         Args:
             yaw: rotation around z (down) [deg or rad].
             pitch: rotation around y (starboard) [deg or rad].
@@ -355,6 +366,7 @@ class RotationD:
     def from_ypr(ypr: Sequence[float], input_in_degrees: bool = True) -> RotationD:
         """
         Build a Rotation from a {yaw, pitch, roll} array.
+
         Args:
             ypr: array containing {yaw, pitch, roll}.
             input_in_degrees: if true (default) inputs are degrees, otherwise
@@ -369,6 +381,7 @@ class RotationD:
     def from_rpy(roll: float, pitch: float, yaw: float, input_in_degrees: bool = True) -> RotationD:
         """
         Build a Rotation from roll, pitch and yaw.
+
         Args:
             roll: rotation around x (forward) [deg or rad].
             pitch: rotation around y (starboard) [deg or rad].
@@ -385,6 +398,7 @@ class RotationD:
     def from_rpy(rpy: Sequence[float], input_in_degrees: bool = True) -> RotationD:
         """
         Build a Rotation from a {roll, pitch, yaw} array.
+
         Args:
             rpy: array containing {roll, pitch, yaw}.
             input_in_degrees: if true (default) inputs are degrees, otherwise
@@ -397,6 +411,7 @@ class RotationD:
     def ypr(self, output_in_degrees: bool = True) -> list[float]:
         """
         Extract yaw, pitch and roll from the rotation.
+
         Args:
             output_in_degrees: if true (default) the output is in degrees,
                                otherwise radians.
@@ -408,6 +423,7 @@ class RotationD:
     def rpy(self, output_in_degrees: bool = True) -> list[float]:
         """
         Extract roll, pitch and yaw from the rotation.
+
         Args:
             output_in_degrees: if true (default) the output is in degrees,
                                otherwise radians.
@@ -419,6 +435,7 @@ class RotationD:
     def wxyz(self) -> list[float]:
         """
         Get the raw quaternion coefficients as {w, x, y, z}.
+
         Returns:
             array containing {w, x, y, z}.
         """
@@ -427,6 +444,7 @@ class RotationD:
     def rotate(self, x: float, y: float, z: float) -> list[float]:
         """
         Rotate a single 3D vector by this rotation.
+
         Args:
             x: x component (forward).
             y: y component (starboard).
@@ -440,6 +458,7 @@ class RotationD:
     def rotate(self, xyz: Sequence[float]) -> list[float]:
         """
         Rotate a single 3D vector by this rotation.
+
         Args:
             xyz: the {x, y, z} vector to rotate.
 
@@ -452,6 +471,7 @@ class RotationD:
         """
         Rotate (compose with) another rotation: apply this rotation to
         ``rotation.``
+
         Args:
             rotation: the rotation to be rotated.
 

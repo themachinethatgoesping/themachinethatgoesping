@@ -22,6 +22,7 @@ class NearestFeatureMapper:
     def __init__(self, features: Mapping[str, Sequence[float]] = {}) -> None:
         """
         Constructor with optional initial features
+
         Args:
             features: Map of feature names to their corresponding value
                       vectors
@@ -30,6 +31,7 @@ class NearestFeatureMapper:
     def set_feature(self, feature: str, values: Sequence[float]) -> None:
         """
         Add or update a feature with the given values
+
         Args:
             feature: Name of the feature to set
             values: Vector of values for the feature
@@ -41,6 +43,7 @@ class NearestFeatureMapper:
     def remove_feature(self, feature: str) -> None:
         """
         Remove a feature from the mapper
+
         Args:
             feature: Name of the feature to remove
         """
@@ -51,6 +54,7 @@ class NearestFeatureMapper:
     def has_feature(self, feature: str) -> bool:
         """
         Check if a feature exists in the mapper
+
         Args:
             feature: Name of the feature to check
 
@@ -62,6 +66,7 @@ class NearestFeatureMapper:
     def feature_to_index(self, feature: str, value: float) -> int:
         """
         Convert a feature value to its corresponding index
+
         Args:
             feature: Name of the feature
             value: The value to convert to an index
@@ -78,6 +83,7 @@ class NearestFeatureMapper:
         """
         Convert multiple feature values to their corresponding indices
         (vectorized)
+
         Args:
             feature: Name of the feature
             values: Container of values to convert to indices
@@ -101,6 +107,7 @@ class NearestFeatureMapper:
     def index_to_feature(self, feature: str, index: int) -> float:
         """
         Convert an index to its corresponding feature value
+
         Args:
             feature: Name of the feature
             index: The index to convert to a value
@@ -117,6 +124,7 @@ class NearestFeatureMapper:
         """
         Convert multiple indices to their corresponding feature values
         (vectorized)
+
         Args:
             feature: Name of the feature
             indices: Container of indices to convert to values
@@ -140,6 +148,7 @@ class NearestFeatureMapper:
     def feature_to_feature(self, feature_from: str, feature_to: str, value: float) -> float:
         """
         Convert a value from one feature space to another
+
         Args:
             feature_from: Name of the source feature
             feature_to: Name of the target feature
@@ -156,6 +165,7 @@ class NearestFeatureMapper:
     def feature_to_feature(self, feature_from: str, feature_to: str, values: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], mp_cores: int = 1) -> Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')]:
         """
         Convert multiple values from one feature space to another (vectorized)
+
         Args:
             feature_from: Name of the source feature
             feature_to: Name of the target feature
@@ -177,6 +187,7 @@ class NearestFeatureMapper:
     def get_feature_values(self, feature: str) -> list[float] | None:
         """
         Get the values for a specific feature
+
         Args:
             feature: Name of the feature
 
@@ -188,6 +199,7 @@ class NearestFeatureMapper:
     def get_feature_indices(self, feature: str) -> list[int] | None:
         """
         Get the indices for a specific feature
+
         Args:
             feature: Name of the feature
 
@@ -199,6 +211,7 @@ class NearestFeatureMapper:
     def keys(self) -> list[str]:
         """
         Get all feature names
+
         Returns:
             Vector of all feature names currently stored in the mapper
         """
@@ -206,6 +219,7 @@ class NearestFeatureMapper:
     def __eq__(self, other: NearestFeatureMapper) -> bool:
         """
         Equality comparison operator
+
         Args:
             other: Another NearestFeatureMapper to compare with
 

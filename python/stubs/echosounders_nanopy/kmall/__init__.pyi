@@ -220,6 +220,7 @@ class o_KMALLSystemTransducerConfiguration:
 def datagram_type_to_string(datagram_type: t_KMALLDatagramIdentifier) -> str:
     """
     Convert datagram type from uint32_t to string representation.
+
     Args:
         value: Datagram type as uint32_t.
 
@@ -230,6 +231,7 @@ def datagram_type_to_string(datagram_type: t_KMALLDatagramIdentifier) -> str:
 def KMALLDatagram_type_from_string(datagram_type: str) -> int:
     """
     Parse datagram type from string representation.
+
     Args:
         value: String view containing decimal representation.
 

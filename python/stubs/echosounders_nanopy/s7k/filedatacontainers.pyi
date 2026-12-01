@@ -38,7 +38,7 @@ class S7KDatagramContainer_Header_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -114,7 +114,7 @@ class S7KDatagramContainer_Header:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -190,7 +190,7 @@ class S7KDatagramContainer_Unknown_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -266,7 +266,7 @@ class S7KDatagramContainer_Unknown:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -342,7 +342,7 @@ class S7KDatagramContainer_ReferencePoint_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -418,7 +418,7 @@ class S7KDatagramContainer_ReferencePoint:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -494,7 +494,7 @@ class S7KDatagramContainer_Position_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -570,7 +570,7 @@ class S7KDatagramContainer_Position:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -646,7 +646,7 @@ class S7KDatagramContainer_RollPitchHeave_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -722,7 +722,7 @@ class S7KDatagramContainer_RollPitchHeave:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -798,7 +798,7 @@ class S7KDatagramContainer_Heading_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -874,7 +874,7 @@ class S7KDatagramContainer_Heading:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -950,7 +950,7 @@ class S7KDatagramContainer_Navigation_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -1026,7 +1026,7 @@ class S7KDatagramContainer_Navigation:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -1102,7 +1102,7 @@ class S7KDatagramContainer_SonarSettings_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -1178,7 +1178,7 @@ class S7KDatagramContainer_SonarSettings:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -1254,7 +1254,7 @@ class S7KDatagramContainer_MatchFilter_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -1330,7 +1330,7 @@ class S7KDatagramContainer_MatchFilter:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -1406,7 +1406,7 @@ class S7KDatagramContainer_SoundVelocity_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -1482,7 +1482,7 @@ class S7KDatagramContainer_SoundVelocity:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -1558,7 +1558,7 @@ class S7KDatagramContainer_AbsorptionLoss_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -1634,7 +1634,7 @@ class S7KDatagramContainer_AbsorptionLoss:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -1710,7 +1710,7 @@ class S7KDatagramContainer_SpreadingLoss_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -1786,7 +1786,7 @@ class S7KDatagramContainer_SpreadingLoss:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -1862,7 +1862,7 @@ class S7KDatagramContainer_RawDetection_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -1938,7 +1938,7 @@ class S7KDatagramContainer_RawDetection:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -2014,7 +2014,7 @@ class S7KDatagramContainer_Snippet_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -2090,7 +2090,7 @@ class S7KDatagramContainer_Snippet:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -2166,7 +2166,7 @@ class S7KDatagramContainer_CompressedWaterColumn_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -2242,7 +2242,7 @@ class S7KDatagramContainer_CompressedWaterColumn:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -2318,7 +2318,7 @@ class S7KDatagramContainer_BeamGeometry_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -2394,7 +2394,7 @@ class S7KDatagramContainer_BeamGeometry:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -2470,7 +2470,7 @@ class S7KDatagramContainer_Attitude_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -2546,7 +2546,7 @@ class S7KDatagramContainer_Attitude:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -2622,7 +2622,7 @@ class S7KDatagramContainer_FileHeader_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -2698,7 +2698,7 @@ class S7KDatagramContainer_FileHeader:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -2774,7 +2774,7 @@ class S7KDatagramContainer_Snippet_SkippedData_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -2850,7 +2850,7 @@ class S7KDatagramContainer_Snippet_SkippedData:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -2926,7 +2926,7 @@ class S7KDatagramContainer_CompressedWaterColumn_SkippedData_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -3002,7 +3002,7 @@ class S7KDatagramContainer_CompressedWaterColumn_SkippedData:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -3078,7 +3078,7 @@ class S7KDatagramContainer_Variant_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -3154,7 +3154,7 @@ class S7KDatagramContainer_Variant:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -3230,7 +3230,7 @@ class S7KDatagramContainer_Variant_SkippedData_stream:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer
@@ -3306,7 +3306,7 @@ class S7KDatagramContainer_Variant_SkippedData:
 
         Args:
             max_time_diff_seconds:: maximum time difference between two
-                                  subsequent datagrams in seconds
+                                    subsequent datagrams in seconds
 
         Returns:
             std::vector_DatagramContainer

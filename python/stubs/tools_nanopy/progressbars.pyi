@@ -7,9 +7,12 @@ Progress indicators that can be called directly or passed to specific themachine
 class I_ProgressBar:
     """
     This is a generic (abstract) class for progress bars.
+
     Usage: call init() and close() to initialize and finalize the progress
            bar.
+
     Then call set_progress() or tick() to update the progress bar.
+
     set_postfix() can be used to set a postfix message.
 
     Note: Functions the set_progress and tick functions can significantly
@@ -49,8 +52,10 @@ class I_ProgressBar:
 
     def set_progress(self, progress: float) -> None:
         """
-        Set the progress state to the given value. Note some implementations
-        may require the new_progress to be higher than the current progress!
+        Set the progress state to the given value.
+
+        Note some implementations may require the new_progress to be higher
+        than the current progress!
 
         Args:
             new_progress: New progress state (within the given first/last
@@ -84,9 +89,12 @@ class I_ProgressBar:
 class I_ProgressBarTimed(I_ProgressBar):
     """
     This is a generic (abstract) class for progress bars.
+
     Usage: call init() and close() to initialize and finalize the progress
            bar.
+
     Then call set_progress() or tick() to update the progress bar.
+
     set_postfix() can be used to set a postfix message.
 
     The above name functions are guarded by a timer (100ms). The timer is
@@ -129,6 +137,7 @@ class NoIndicator(I_ProgressBar):
 class ProgressIndicator(I_ProgressBar):
     """
     Text based ProgressBar that uses the indicators library.
+
     (https://github.com/p-ranav/indicators)
 
     This class is based in I_ProgressBarTimed such that the callbacks are

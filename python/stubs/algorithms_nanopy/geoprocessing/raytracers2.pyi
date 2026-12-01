@@ -386,6 +386,7 @@ class BeamTrace:
         """
         Construct from the four stored per-point tables (all must have the
         same length).
+
         Args:
             depths: depth z (m, positive down); point 0 is the launch point.
             horizontal_offsets: signed athwartships offset y (m, positive
@@ -401,6 +402,7 @@ class BeamTrace:
     def set(self, depths_in_meters: Annotated[NDArray[numpy.float32], dict(order='C')], horizontal_offsets_in_meters: Annotated[NDArray[numpy.float32], dict(order='C')], two_way_travel_times_in_seconds: Annotated[NDArray[numpy.float32], dict(order='C')], cos_incident_angles: Annotated[NDArray[numpy.float32], dict(order='C')]) -> None:
         """
         Set all stored tables at once (all must have the same length).
+
         Raises:
             std::runtime_error: if table sizes differ.
         """
@@ -438,6 +440,7 @@ class BeamTrace:
     def get_ranges_in_meters(self) -> Annotated[NDArray[numpy.float32], dict(order='C')]:
         """
         Cumulative along-ray range (m) from the launch point.
+
         Returns:
             Range array; element 0 is always 0 (launch point).
         """
@@ -634,6 +637,7 @@ class BeamDirections:
     def __init__(self, directions: Annotated[NDArray[numpy.float32], dict(order='C')]) -> None:
         """
         Construct from per-beam unit pointing vectors.
+
         Args:
             directions: [n_beams, 3] tensor of (forward, starboard, down)
                         components.
@@ -648,6 +652,7 @@ class BeamDirections:
     def set(self, directions: Annotated[NDArray[numpy.float32], dict(order='C')]) -> None:
         """
         Set the per-beam unit pointing vectors.
+
         Args:
             directions: [n_beams, 3] tensor of (forward, starboard, down)
                         components.
@@ -672,6 +677,7 @@ class BeamDirections:
 
         Convenience accessor for feeding one beam's direction as the
         concentric initial guess into trace_bistatic_beam.
+
         Args:
             beam_index: index of the beam.
         """
@@ -833,10 +839,8 @@ def correct_steering_angle_for_surface_sound_speed(steering_angle_in_degrees: fl
     """
     Scalar overload of correct_steering_angles_for_surface_sound_speed.
 
-
-    $See also:
-
-    correct_steering_angles_for_surface_sound_speed
+    See also:
+        correct_steering_angles_for_surface_sound_speed
     """
 
 class BistaticBeamTrace:

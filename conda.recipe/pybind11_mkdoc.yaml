@@ -1,43 +1,53 @@
 context:
-  version: 2.6.2
+  # themachinethatgoesping fork of pybind11_mkdoc. The fork adds the Meson driver
+  # `pybind11_mkdoc.meson_mkdoc` (used by this project's `meson compile mkdoc`
+  # target and python/make_pybind_doc.py) plus libclang-backend support; upstream
+  # pybind11_mkdoc does NOT ship these, so the package must be built from the fork.
+  version: "3.0.0+libclang2"
 
 package:
   name: pybind11_mkdoc
   version: ${{ version }}
 
 source:
-- url: https://pypi.org/packages/source/p/pybind11_mkdoc/pybind11_mkdoc-${{ version }}.tar.gz
-  sha256: a47570699058c8c6bdb3bf16420cf0ebd7fb11058ee812d765b365a8ed9aaae8
+  # Build from the fork, not upstream PyPI (which lacks meson_mkdoc). The
+  # meson_mkdoc driver lives on the `libclang2` branch (tag v3.0.0 does not have
+  # it). Pin `rev` to a commit or tag for fully reproducible published builds.
+  git: https://github.com/peter-urban/pybind11_mkdoc.git
+  rev: libclang2
 
 build:
-  script: ${{ PYTHON }} -m pip install .
+  noarch: python
   python:
     entry_points:
-    - pybind11-mkdoc = pybind11_mkdoc:main
-  noarch: python
+      - pybind11-mkdoc = pybind11_mkdoc:main
+  script: python -m pip install . --no-deps --no-build-isolation -vv
 
 requirements:
   host:
-  - python >=3.11
-  - flit-core >=2,<4
-  - pip
+    - python >=3.9
+    - pip
+    - flit-core >=3.9
   run:
-  - python >=3.11
-  - libclang ==18         # Add libclang for the C library
-  - python-clang ==18     # Add Python bindings for clang - THIS IS THE KEY FIX
-  - clang ==18            # Add clang for the C++ librar
-  # - pytest  # extra == "test"
-  # - pybind11  # extra == "test"
-  # - pytest-xdist  # extra == "test"
+    - python >=3.9
+    # Python bindings (clang.cindex), the libclang shared library and the Clang
+    # resource headers (stddef.h & co.) so the tool works out of the box. No
+    # version pin: any libclang new enough to parse this project (clang >= 19)
+    # works. The `mkd_doc_*` redefinition collisions that newer libclang can
+    # introduce are handled in-tree with `// IGNORE_DOC:` markers, so no clang
+    # pin is needed here.
+    - python-clang
+    - libclang
+    - clangdev
 
-# tests:
-# - python:
-#     imports:
-#     - pybind11_mkdoc
-#     #pip_check: true
+tests:
+  - python:
+      imports:
+        - pybind11_mkdoc
+      pip_check: false
 
 about:
-  homepage: https://github.com/pybind/pybind11_mkdoc
-  summary: This is a package for building pybind11 docstrings from C++ header comments.
-  description: ''
-  license: ''
+  homepage: https://github.com/peter-urban/pybind11_mkdoc
+  summary: Generate pybind11 docstrings from C++ header comments (themachinethatgoesping fork).
+  license: MIT
+  license_file: LICENSE

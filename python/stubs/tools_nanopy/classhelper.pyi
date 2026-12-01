@@ -10,16 +10,19 @@ class ObjectPrinter:
     """
     Class that allows for easy pretty printing of class members
     usage:
-     1. Implement a __printer__ function as public class member this
-        function should return a ObjectPrinter object. Register all,
-        values, containers, objects that are to be printed.
-     2. Add the __CLASSHELPER_DEFAULT_PRINTING_FUNCTIONS__ macro to the
-        public functions. This macro implements std::string info_string()
-        and print(std::ostream) functions using the
-    object printer
-     3. Add the __PYCLASS_DEFAULT_PRINTING__ to the python module
-        defintion. This macro implements __str__(), __repr__(),
-        info_string() and print() as python functions
+    1. Implement a __printer__ function as public class member this
+       function should return a
+    ObjectPrinter object. Register all, values, containers, objects that
+    are to be printed.
+
+    2. Add the __CLASSHELPER_DEFAULT_PRINTING_FUNCTIONS__ macro to the
+       public functions.
+
+    This macro implements std::string info_string() and
+    print(std::ostream) functions using the object printer
+    3. Add the __PYCLASS_DEFAULT_PRINTING__ to the python module
+       defintion. This macro implements
+    __str__(), __repr__(), info_string() and print() as python functions
     """
 
     def __init__(self, name: str, float_precission: int, superscript_exponents: bool) -> None:

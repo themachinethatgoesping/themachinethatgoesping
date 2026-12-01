@@ -1051,7 +1051,7 @@ class NavigationInterpolatorLocal:
 
         Returns:
             xt::xtensor_double_1 Array of timestamps that are common to all
-               specified sensors
+            specified sensors
 
         Raises:
             std::invalid_argument: if an unknown sensor name is specified
@@ -1363,7 +1363,7 @@ class NavigationInterpolatorLatLon:
 
         Returns:
             xt::xtensor_double_1 Array of timestamps that are common to all
-               specified sensors
+            specified sensors
         """
 
     def get_sensor_configuration(self) -> SensorConfiguration:

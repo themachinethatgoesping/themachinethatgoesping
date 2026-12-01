@@ -64,7 +64,7 @@ class ForwardGridder1D:
 
         Returns:
             std::tuple<xt::xtensor<t_float, 1>, xt::xtensor_t_float_1>
-                image_values, image_weights
+            image_values, image_weights
         """
 
     def group_blocks(self, sx: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], sv: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')]) -> dict[int, list[float]]: ...
@@ -86,7 +86,7 @@ class ForwardGridder1D:
 
         Returns:
             std::tuple<xt::xtensor<t_float, 1>, xt::xtensor_t_float_1>
-                image_values, image_weights
+            image_values, image_weights
         """
 
     def interpolate_block_mean_inplace(self, sx: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], s_val: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], image_values: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], image_weights: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')]) -> None:
@@ -105,7 +105,7 @@ class ForwardGridder1D:
 
         Returns:
             std::tuple<xt::xtensor<t_float, 1>, xt::xtensor_t_float_1>
-                image_values, image_weights
+            image_values, image_weights
         """
 
     def interpolate_weighted_mean(self, sx: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], s_val: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')]) -> tuple[Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')]]:
@@ -121,7 +121,7 @@ class ForwardGridder1D:
 
         Returns:
             std::tuple<xt::xtensor<t_float, 1>, xt::xtensor_t_float_1>
-                image_values, image_weights
+            image_values, image_weights
         """
 
     def interpolate_weighted_mean_inplace(self, sx: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], s_val: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], image_values: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], image_weights: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')]) -> None:
@@ -141,7 +141,7 @@ class ForwardGridder1D:
 
         Returns:
             std::tuple<xt::xtensor<t_float, 1>, xt::xtensor_t_float_1>
-                image_values, image_weights
+            image_values, image_weights
         """
 
     def get_xres(self) -> float: ...
@@ -297,7 +297,7 @@ class ForwardGridder1DF:
 
         Returns:
             std::tuple<xt::xtensor<t_float, 1>, xt::xtensor_t_float_1>
-                image_values, image_weights
+            image_values, image_weights
         """
 
     def group_blocks(self, sx: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], sv: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')]) -> dict[int, list[float]]: ...
@@ -319,7 +319,7 @@ class ForwardGridder1DF:
 
         Returns:
             std::tuple<xt::xtensor<t_float, 1>, xt::xtensor_t_float_1>
-                image_values, image_weights
+            image_values, image_weights
         """
 
     def interpolate_block_mean_inplace(self, sx: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], s_val: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], image_values: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], image_weights: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')]) -> None:
@@ -338,7 +338,7 @@ class ForwardGridder1DF:
 
         Returns:
             std::tuple<xt::xtensor<t_float, 1>, xt::xtensor_t_float_1>
-                image_values, image_weights
+            image_values, image_weights
         """
 
     def interpolate_weighted_mean(self, sx: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], s_val: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')]) -> tuple[Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')]]:
@@ -354,7 +354,7 @@ class ForwardGridder1DF:
 
         Returns:
             std::tuple<xt::xtensor<t_float, 1>, xt::xtensor_t_float_1>
-                image_values, image_weights
+            image_values, image_weights
         """
 
     def interpolate_weighted_mean_inplace(self, sx: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], s_val: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], image_values: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], image_weights: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')]) -> None:
@@ -374,7 +374,7 @@ class ForwardGridder1DF:
 
         Returns:
             std::tuple<xt::xtensor<t_float, 1>, xt::xtensor_t_float_1>
-                image_values, image_weights
+            image_values, image_weights
         """
 
     def get_xres(self) -> float: ...
@@ -537,7 +537,7 @@ class ForwardGridder2D:
 
         Returns:
             std::tuple<xt::xtensor<t_float, 2>, xt::xtensor_t_float_2>
-                image_values, image_weights
+            image_values, image_weights
         """
 
     def group_blocks(self, sx: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], sy: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], sv: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')]) -> dict[int, list[float]]: ...
@@ -556,7 +556,7 @@ class ForwardGridder2D:
 
         Returns:
             std::tuple<xt::xtensor<t_float, 2>, xt::xtensor_t_float_2>
-                image_values, image_weights
+            image_values, image_weights
         """
 
     def interpolate_block_mean_inplace(self, sx: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], sy: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], s_val: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], image_values: Annotated[NDArray[numpy.float64], dict(shape=(None, None), order='C')], image_weights: Annotated[NDArray[numpy.float64], dict(shape=(None, None), order='C')]) -> None:
@@ -589,7 +589,7 @@ class ForwardGridder2D:
 
         Returns:
             std::tuple<xt::xtensor<t_float, 2>, xt::xtensor_t_float_2>
-                image_values, image_weights
+            image_values, image_weights
         """
 
     def interpolate_weighted_mean_inplace(self, sx: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], sy: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], s_val: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], image_values: Annotated[NDArray[numpy.float64], dict(shape=(None, None), order='C')], image_weights: Annotated[NDArray[numpy.float64], dict(shape=(None, None), order='C')]) -> None:
@@ -708,7 +708,7 @@ class ForwardGridder2D:
 
         Returns:
             std::tuple<t_float, t_float, t_float, t_float>
-                (xmin,xmax,ymin,ymax)
+            (xmin,xmax,ymin,ymax)
         """
 
     @overload
@@ -812,7 +812,7 @@ class ForwardGridder2DF:
 
         Returns:
             std::tuple<xt::xtensor<t_float, 2>, xt::xtensor_t_float_2>
-                image_values, image_weights
+            image_values, image_weights
         """
 
     def group_blocks(self, sx: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], sy: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], sv: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')]) -> dict[int, list[float]]: ...
@@ -831,7 +831,7 @@ class ForwardGridder2DF:
 
         Returns:
             std::tuple<xt::xtensor<t_float, 2>, xt::xtensor_t_float_2>
-                image_values, image_weights
+            image_values, image_weights
         """
 
     def interpolate_block_mean_inplace(self, sx: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], sy: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], s_val: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], image_values: Annotated[NDArray[numpy.float32], dict(shape=(None, None), order='C')], image_weights: Annotated[NDArray[numpy.float32], dict(shape=(None, None), order='C')]) -> None:
@@ -864,7 +864,7 @@ class ForwardGridder2DF:
 
         Returns:
             std::tuple<xt::xtensor<t_float, 2>, xt::xtensor_t_float_2>
-                image_values, image_weights
+            image_values, image_weights
         """
 
     def interpolate_weighted_mean_inplace(self, sx: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], sy: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], s_val: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], image_values: Annotated[NDArray[numpy.float32], dict(shape=(None, None), order='C')], image_weights: Annotated[NDArray[numpy.float32], dict(shape=(None, None), order='C')]) -> None:
@@ -983,7 +983,7 @@ class ForwardGridder2DF:
 
         Returns:
             std::tuple<t_float, t_float, t_float, t_float>
-                (xmin,xmax,ymin,ymax)
+            (xmin,xmax,ymin,ymax)
         """
 
     @overload
@@ -1094,7 +1094,7 @@ class ForwardGridder3D:
 
         Returns:
             std::tuple<xt::xtensor<t_float, 3>, xt::xtensor_t_float_3>
-                image_values, image_weights
+            image_values, image_weights
         """
 
     def group_blocks(self, sx: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], sy: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], sz: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], sv: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')]) -> dict[int, list[float]]: ...
@@ -1114,7 +1114,7 @@ class ForwardGridder3D:
 
         Returns:
             std::tuple<xt::xtensor<t_float, 3>, xt::xtensor_t_float_3>
-                image_values, image_weights
+            image_values, image_weights
         """
 
     def interpolate_block_mean_inplace(self, sx: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], sy: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], sz: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], s_val: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], image_values: Annotated[NDArray[numpy.float64], dict(shape=(None, None, None), order='C')], image_weights: Annotated[NDArray[numpy.float64], dict(shape=(None, None, None), order='C')]) -> None:
@@ -1149,7 +1149,7 @@ class ForwardGridder3D:
 
         Returns:
             std::tuple<xt::xtensor<t_float, 3>, xt::xtensor_t_float_3>
-                image_values, image_weights
+            image_values, image_weights
         """
 
     def interpolate_weighted_mean_inplace(self, sx: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], sy: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], sz: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], s_val: Annotated[NDArray[numpy.float64], dict(shape=(None,), order='C')], image_values: Annotated[NDArray[numpy.float64], dict(shape=(None, None, None), order='C')], image_weights: Annotated[NDArray[numpy.float64], dict(shape=(None, None, None), order='C')]) -> None:
@@ -1312,7 +1312,7 @@ class ForwardGridder3D:
 
         Returns:
             std::tuple<t_float, t_float, t_float, t_float, t_float, t_float>
-                (xmin,xmax,ymin,ymax,zmin,zmax)
+            (xmin,xmax,ymin,ymax,zmin,zmax)
         """
 
     @overload
@@ -1423,7 +1423,7 @@ class ForwardGridder3DF:
 
         Returns:
             std::tuple<xt::xtensor<t_float, 3>, xt::xtensor_t_float_3>
-                image_values, image_weights
+            image_values, image_weights
         """
 
     def group_blocks(self, sx: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], sy: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], sz: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], sv: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')]) -> dict[int, list[float]]: ...
@@ -1443,7 +1443,7 @@ class ForwardGridder3DF:
 
         Returns:
             std::tuple<xt::xtensor<t_float, 3>, xt::xtensor_t_float_3>
-                image_values, image_weights
+            image_values, image_weights
         """
 
     def interpolate_block_mean_inplace(self, sx: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], sy: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], sz: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], s_val: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], image_values: Annotated[NDArray[numpy.float32], dict(shape=(None, None, None), order='C')], image_weights: Annotated[NDArray[numpy.float32], dict(shape=(None, None, None), order='C')]) -> None:
@@ -1478,7 +1478,7 @@ class ForwardGridder3DF:
 
         Returns:
             std::tuple<xt::xtensor<t_float, 3>, xt::xtensor_t_float_3>
-                image_values, image_weights
+            image_values, image_weights
         """
 
     def interpolate_weighted_mean_inplace(self, sx: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], sy: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], sz: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], s_val: Annotated[NDArray[numpy.float32], dict(shape=(None,), order='C')], image_values: Annotated[NDArray[numpy.float32], dict(shape=(None, None, None), order='C')], image_weights: Annotated[NDArray[numpy.float32], dict(shape=(None, None, None), order='C')]) -> None:
@@ -1641,7 +1641,7 @@ class ForwardGridder3DF:
 
         Returns:
             std::tuple<t_float, t_float, t_float, t_float, t_float, t_float>
-                (xmin,xmax,ymin,ymax,zmin,zmax)
+            (xmin,xmax,ymin,ymax,zmin,zmax)
         """
 
     @overload

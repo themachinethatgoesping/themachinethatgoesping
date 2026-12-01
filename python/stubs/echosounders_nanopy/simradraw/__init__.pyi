@@ -112,6 +112,7 @@ class o_SimradRawDatagramIdentifier:
 def datagram_type_to_string(datagram_type: int) -> str:
     """
     Convert datagram type from simradraw_long to string representation.
+
     Args:
         value: Datagram type as simradraw_long.
 
@@ -123,6 +124,7 @@ def datagram_type_to_string(datagram_type: int) -> str:
 def datagram_type_to_string(datagram_type: t_SimradRawDatagramIdentifier) -> str:
     """
     Convert datagram type identifier to string representation.
+
     Args:
         value: Datagram type identifier enum.
 
@@ -133,6 +135,7 @@ def datagram_type_to_string(datagram_type: t_SimradRawDatagramIdentifier) -> str
 def SimradRawDatagram_type_from_string(datagram_type: str) -> int:
     """
     Parse datagram type from string representation.
+
     Args:
         value: String view containing decimal representation.
 

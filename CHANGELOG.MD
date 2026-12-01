@@ -4,6 +4,13 @@ Ping is still in the bootstrapping phase, thus changes will be frequent and not 
 
 Versioning scheme is currently based on my mood, but will be changed to [Semantic Versioning](https://semver.org/) once the project is more stable. 
 
+# [Unreleased]
+- tools -> 0.34.3
+
+## Maintanance
+- update magic_enum -> 0.10.0
+- updated fast_float -> 9.0.0
+
 # [0.38.0] - 24-11-2026
 - tools -> 0.34.2
 - algorithms -> 0.14.1

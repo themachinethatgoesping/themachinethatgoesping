@@ -6,6 +6,7 @@ def datestring_to_unixtime(datestring: str, format: str = '%z__%d-%m-%Y__%H:%M:%
     """
     Parses a date/time string to a UNIX timestamp using the specified
     format.
+
     Args:
         DateString: Date/time string to parse
         format: Format string (default: "%z__%d-%m-%Y__%H:%M:%S")
@@ -18,6 +19,7 @@ def year_month_day_to_unixtime(year: int, month: int, day: int, micro_seconds: i
     """
     Converts a calendar date (year, month, day) and optional microseconds
     to a UNIX timestamp.
+
     Args:
         year: Year (e.g. 2024)
         month: Month (1-12)
@@ -31,6 +33,7 @@ def year_month_day_to_unixtime(year: int, month: int, day: int, micro_seconds: i
 def unixtime_to_datestring(unixtime: float, fractionalSecondsDigits: int = 0, format: str = '%z__%d-%m-%Y__%H:%M:%S') -> str:
     """
     Converts a UNIX timestamp to a formatted date/time string.
+
     Args:
         unixtime: UNIX timestamp as double (seconds since
                   1970-01-01T00:00:00Z)

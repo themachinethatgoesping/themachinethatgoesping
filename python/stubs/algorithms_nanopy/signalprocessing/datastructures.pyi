@@ -98,6 +98,7 @@ class GenericSignalParameters:
     def __eq__(self, other: GenericSignalParameters) -> bool:
         """
         Equality operator.
+
         Args:
             rhs: The right-hand side of the operator.
 
@@ -173,6 +174,7 @@ class CWSignalParameters:
     def __eq__(self, other: CWSignalParameters) -> bool:
         """
         Equality operator.
+
         Args:
             rhs: The right-hand side of the operator.
 
@@ -249,6 +251,7 @@ class FMSignalParameters:
     def __eq__(self, other: FMSignalParameters) -> bool:
         """
         Equality operator.
+
         Args:
             rhs: The right-hand side of the operator.
 

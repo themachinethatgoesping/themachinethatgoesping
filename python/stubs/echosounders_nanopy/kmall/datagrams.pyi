@@ -999,7 +999,7 @@ class MRZSoundingsContainer:
 
         Returns:
             xt::xtensor_float_1 Mean absorption coefficient in dB/m for each
-               sector
+            sector
         """
 
     @overload
@@ -1944,7 +1944,7 @@ class IOpRuntime(KMALLDatagram):
 
         Returns:
             std::map_std_string_std_string Map of parameter names to
-                values
+            values
         """
 
     @staticmethod
@@ -1957,7 +1957,7 @@ class IOpRuntime(KMALLDatagram):
 
         Returns:
             std::map_std_string_std_string Map of parameter names to
-                values
+            values
         """
 
     @staticmethod
@@ -1970,7 +1970,7 @@ class IOpRuntime(KMALLDatagram):
 
         Returns:
             std::string Human-readable explanation, or "Unknown key" if not
-                found
+            found
         """
 
     @staticmethod

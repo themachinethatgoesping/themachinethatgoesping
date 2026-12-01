@@ -184,10 +184,11 @@ def epsg_from_utmups(zone: int, northp: bool) -> str:
 
 def epsg_from_latlon(latitude: float, longitude: float) -> str:
     """
-    Get the EPSG code (UTMUPS) for a given latitude and longitude. This
-    function determines the appropriate UTM/UPS zone and hemisphere for
-    the given latitude and longitude, and returns the corresponding EPSG
-    code.
+    Get the EPSG code (UTMUPS) for a given latitude and longitude.
+
+    This function determines the appropriate UTM/UPS zone and hemisphere
+    for the given latitude and longitude, and returns the corresponding
+    EPSG code.
 
     Args:
         lat: latitude in decimal degrees
