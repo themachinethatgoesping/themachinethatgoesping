@@ -790,7 +790,7 @@ class t_pingfeature(enum.Enum):
 
     xyz = 19
 
-    ref_pingtime = 20
+    ref_ping_timestamp = 20
 
     ref_pose = 21
 
@@ -1367,7 +1367,7 @@ class I_PingBottom(I_PingCommon):
     def print(self, float_precision: int = 3, superscript_exponents: bool = True) -> None:
         """Print object information"""
 
-    def get_ref_pingtime(self) -> float:
+    def get_ref_ping_timestamp(self) -> float:
         """
         Reference ping time of the transmission (unix timestamp in seconds).
 
@@ -1584,7 +1584,7 @@ class I_PingBottom(I_PingCommon):
             std::vector_std_vector<size_t> (outer index: sector number)
         """
 
-    def has_ref_pingtime(self) -> bool: ...
+    def has_ref_ping_timestamp(self) -> bool: ...
 
     def has_ref_pose(self) -> bool: ...
 
@@ -1872,7 +1872,7 @@ class I_PingWatercolumn(I_PingCommon):
     def print(self, float_precision: int = 3, superscript_exponents: bool = True) -> None:
         """Print object information"""
 
-    def get_ref_pingtime(self) -> float:
+    def get_ref_ping_timestamp(self) -> float:
         """
         Reference ping time of the transmission (unix timestamp in seconds).
 
@@ -2089,7 +2089,7 @@ class I_PingWatercolumn(I_PingCommon):
             std::vector_std_vector<size_t> (outer index: sector number)
         """
 
-    def has_ref_pingtime(self) -> bool: ...
+    def has_ref_ping_timestamp(self) -> bool: ...
 
     def has_ref_pose(self) -> bool: ...
 

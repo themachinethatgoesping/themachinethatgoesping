@@ -1071,7 +1071,7 @@ class I_MBESRawDetectionInfos:
     implemented in terms of the virtual ones.
     """
 
-    def get_ref_pingtime(self) -> float:
+    def get_ref_ping_timestamp(self) -> float:
         """
         Reference ping time of the transmission (unix timestamp in seconds).
 
@@ -1280,7 +1280,7 @@ class I_MBESRawDetectionInfos:
             std::vector_std_vector<size_t> (outer index: sector number)
         """
 
-    def has_ref_pingtime(self) -> bool: ...
+    def has_ref_ping_timestamp(self) -> bool: ...
 
     def has_ref_pose(self) -> bool: ...
 
@@ -1351,7 +1351,7 @@ class MBESRawDetectionData(I_MBESRawDetectionInfos):
 
     def __eq__(self, other: MBESRawDetectionData) -> bool: ...
 
-    def set_ref_pingtime(self, value: float) -> None: ...
+    def set_ref_ping_timestamp(self, value: float) -> None: ...
 
     def set_ref_pose(self, value: themachinethatgoesping.navigation_nanopy.datastructures.SensorPose) -> None: ...
 

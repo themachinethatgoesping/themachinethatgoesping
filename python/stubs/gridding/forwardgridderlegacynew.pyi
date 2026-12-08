@@ -2,19 +2,16 @@
 Simple gridder class that can create quantitative 3D images from x,z,y,val from some custom data.
 """
 
-from collections.abc import Buffer
-from typing import Any, TypeAlias, Union
+from typing import TypeAliasType
 
 import numpy
-import numpy._typing._array_like
-import numpy._typing._nested_sequence
 
 from themachinethatgoesping.algorithms_nanopy.gridding import (
     functions as grdf
 )
 
 
-ArrayLike: TypeAlias = Union[Buffer, numpy._typing._array_like._SupportsArray[numpy.dtype[Any]], numpy._typing._nested_sequence._NestedSequence[numpy._typing._array_like._SupportsArray[numpy.dtype[Any]]], complex, bytes, str, numpy._typing._nested_sequence._NestedSequence[Union[complex, bytes, str]]]
+ArrayLike: TypeAliasType = ...
 
 class ForwardGridderLegacyNew:
     """
@@ -23,7 +20,7 @@ class ForwardGridderLegacyNew:
     """
 
     @classmethod
-    def from_data(cls, res: float, sx: Union[Buffer, numpy._typing._array_like._SupportsArray[numpy.dtype[Any]], numpy._typing._nested_sequence._NestedSequence[numpy._typing._array_like._SupportsArray[numpy.dtype[Any]]], complex, bytes, str, numpy._typing._nested_sequence._NestedSequence[Union[complex, bytes, str]]], sy: Union[Buffer, numpy._typing._array_like._SupportsArray[numpy.dtype[Any]], numpy._typing._nested_sequence._NestedSequence[numpy._typing._array_like._SupportsArray[numpy.dtype[Any]]], complex, bytes, str, numpy._typing._nested_sequence._NestedSequence[Union[complex, bytes, str]]], sz: Union[Buffer, numpy._typing._array_like._SupportsArray[numpy.dtype[Any]], numpy._typing._nested_sequence._NestedSequence[numpy._typing._array_like._SupportsArray[numpy.dtype[Any]]], complex, bytes, str, numpy._typing._nested_sequence._NestedSequence[Union[complex, bytes, str]]]):
+    def from_data(cls, res: float, sx: ArrayLike, sy: ArrayLike, sz: ArrayLike):
         """
         Create gridder with resolution "res"
         xmin,xmax,ymin,ymax,zmin,zmax are determined to exactly contain the given data vectors (sx,sy,sz)
@@ -116,7 +113,7 @@ class ForwardGridderLegacyNew:
             image_weights: weights for each grid position
         """
 
-    def interpolate_block_mean(self, sx: Union[Buffer, numpy._typing._array_like._SupportsArray[numpy.dtype[Any]], numpy._typing._nested_sequence._NestedSequence[numpy._typing._array_like._SupportsArray[numpy.dtype[Any]]], complex, bytes, str, numpy._typing._nested_sequence._NestedSequence[Union[complex, bytes, str]]], sy: Union[Buffer, numpy._typing._array_like._SupportsArray[numpy.dtype[Any]], numpy._typing._nested_sequence._NestedSequence[numpy._typing._array_like._SupportsArray[numpy.dtype[Any]]], complex, bytes, str, numpy._typing._nested_sequence._NestedSequence[Union[complex, bytes, str]]], sz: Union[Buffer, numpy._typing._array_like._SupportsArray[numpy.dtype[Any]], numpy._typing._nested_sequence._NestedSequence[numpy._typing._array_like._SupportsArray[numpy.dtype[Any]]], complex, bytes, str, numpy._typing._nested_sequence._NestedSequence[Union[complex, bytes, str]]], s_val: Union[Buffer, numpy._typing._array_like._SupportsArray[numpy.dtype[Any]], numpy._typing._nested_sequence._NestedSequence[numpy._typing._array_like._SupportsArray[numpy.dtype[Any]]], complex, bytes, str, numpy._typing._nested_sequence._NestedSequence[Union[complex, bytes, str]]], image_values: numpy.ndarray = None, image_weights: numpy.ndarray = None, skip_invalid: bool = True) -> tuple:
+    def interpolate_block_mean(self, sx: ArrayLike, sy: ArrayLike, sz: ArrayLike, s_val: ArrayLike, image_values: numpy.ndarray = None, image_weights: numpy.ndarray = None, skip_invalid: bool = True) -> tuple:
         """
         interpolate 3D points onto 3d images using block mean interpolation
 
@@ -143,7 +140,7 @@ class ForwardGridderLegacyNew:
             image_values, image_weights
         """
 
-    def interpolate_weighted_mean(self, sx: Union[Buffer, numpy._typing._array_like._SupportsArray[numpy.dtype[Any]], numpy._typing._nested_sequence._NestedSequence[numpy._typing._array_like._SupportsArray[numpy.dtype[Any]]], complex, bytes, str, numpy._typing._nested_sequence._NestedSequence[Union[complex, bytes, str]]], sy: Union[Buffer, numpy._typing._array_like._SupportsArray[numpy.dtype[Any]], numpy._typing._nested_sequence._NestedSequence[numpy._typing._array_like._SupportsArray[numpy.dtype[Any]]], complex, bytes, str, numpy._typing._nested_sequence._NestedSequence[Union[complex, bytes, str]]], sz: Union[Buffer, numpy._typing._array_like._SupportsArray[numpy.dtype[Any]], numpy._typing._nested_sequence._NestedSequence[numpy._typing._array_like._SupportsArray[numpy.dtype[Any]]], complex, bytes, str, numpy._typing._nested_sequence._NestedSequence[Union[complex, bytes, str]]], s_val: Union[Buffer, numpy._typing._array_like._SupportsArray[numpy.dtype[Any]], numpy._typing._nested_sequence._NestedSequence[numpy._typing._array_like._SupportsArray[numpy.dtype[Any]]], complex, bytes, str, numpy._typing._nested_sequence._NestedSequence[Union[complex, bytes, str]]], image_values: numpy.ndarray = None, image_weights: numpy.ndarray = None, skip_invalid: bool = True):
+    def interpolate_weighted_mean(self, sx: ArrayLike, sy: ArrayLike, sz: ArrayLike, s_val: ArrayLike, image_values: numpy.ndarray = None, image_weights: numpy.ndarray = None, skip_invalid: bool = True):
         """
         interpolate 3D points onto 3d images using weighted mean interpolation
 
@@ -171,7 +168,7 @@ class ForwardGridderLegacyNew:
         """
 
     @staticmethod
-    def get_minmax(sx: Union[Buffer, numpy._typing._array_like._SupportsArray[numpy.dtype[Any]], numpy._typing._nested_sequence._NestedSequence[numpy._typing._array_like._SupportsArray[numpy.dtype[Any]]], complex, bytes, str, numpy._typing._nested_sequence._NestedSequence[Union[complex, bytes, str]]], sy: Union[Buffer, numpy._typing._array_like._SupportsArray[numpy.dtype[Any]], numpy._typing._nested_sequence._NestedSequence[numpy._typing._array_like._SupportsArray[numpy.dtype[Any]]], complex, bytes, str, numpy._typing._nested_sequence._NestedSequence[Union[complex, bytes, str]]], sz: Union[Buffer, numpy._typing._array_like._SupportsArray[numpy.dtype[Any]], numpy._typing._nested_sequence._NestedSequence[numpy._typing._array_like._SupportsArray[numpy.dtype[Any]]], complex, bytes, str, numpy._typing._nested_sequence._NestedSequence[Union[complex, bytes, str]]]) -> tuple:
+    def get_minmax(sx: ArrayLike, sy: ArrayLike, sz: ArrayLike) -> tuple:
         """
         returns the min/max value of three lists (same size).
         Sometimes faster than separate numpy functions because it only loops once.
