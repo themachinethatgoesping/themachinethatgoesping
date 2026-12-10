@@ -84,7 +84,7 @@ requirements:
         # `set "PATH=..."` overflows cmd.exe's 8191-char command-line limit on
         # GitHub's runners ("The input line is too long"). This mirrors the
         # working PyPI Windows build (python-package-windows.yml).
-        - clang # provides clang-cl
+        - clang >=22 # provides clang-cl
         - lld # LLD linker (not lib.exe)
         - llvm-tools # llvm-lib etc.
         - llvm-openmp # [win]

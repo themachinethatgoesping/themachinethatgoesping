@@ -726,11 +726,52 @@ class PingInfo:
 
     def has_sensor_data_latlon(self) -> bool: ...
 
-    def get_sensor_data_latlon(self) -> themachinethatgoesping.navigation_nanopy.datastructures.SensordataLatLon: ...
+    def get_sensor_data_latlon(self, timestamp: float = 0.0) -> themachinethatgoesping.navigation_nanopy.datastructures.SensordataLatLon:
+        """
+        Interpolated sensor data (attitude/navigation) for this ping.
+
+        Args:
+            timestamp: time offset in seconds relative to the ping timestamp
+                       (0 = ping time)
+        """
 
     def has_geolocation(self) -> bool: ...
 
     def get_geolocation(self, target_id: str | None = None) -> themachinethatgoesping.navigation_nanopy.datastructures.GeolocationLatLon: ...
+
+    def get_sensor_pose(self, target_id: str, reference_heading_in_degrees: float | None = None, subarray_id: str = '', subarray_pose: themachinethatgoesping.navigation_nanopy.datastructures.SensorPose | None = None) -> themachinethatgoesping.navigation_nanopy.datastructures.SensorPose:
+        """
+        Compute the pose (position + orientation) of a target for this ping.
+
+        Args:
+            target_id: name of the target (e.g. a transducer)
+            reference_heading_in_degrees: heading removed from the pose
+                                          (default: vessel heading at ping
+                                          time)
+            subarray_id: optional registered subarray offset of the target to
+                         add
+            subarray_pose: optional explicit subarray offset (overrides
+                           subarray_id)
+        """
+
+    def get_sensor_poses(self, target_id: str, two_way_travel_times: Annotated[NDArray[numpy.float32], dict(order='C')], reference_heading_in_degrees: float | None = None, subarray_id: str = '', subarray_pose: themachinethatgoesping.navigation_nanopy.datastructures.SensorPose | None = None, mp_cores: int = 1) -> list[themachinethatgoesping.navigation_nanopy.datastructures.SensorPose]:
+        """
+        Compute target poses sampled at ping time + each two way travel time
+        (receive poses).
+
+        Args:
+            target_id: name of the target (e.g. a transducer)
+            two_way_travel_times: time offsets in seconds relative to the ping
+                                  timestamp
+            reference_heading_in_degrees: heading removed from the poses
+                                          (default: vessel heading at ping
+                                          time)
+            subarray_id: optional registered subarray offset of the target to
+                         add
+            subarray_pose: optional explicit subarray offset (overrides
+                           subarray_id)
+            mp_cores: number of OpenMP threads to use
+        """
 
     def copy(self) -> PingInfo:
         """return a copy using the c++ default copy constructor"""
