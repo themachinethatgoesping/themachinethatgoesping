@@ -8,9 +8,11 @@ Versioning scheme is currently based on my mood, but will be changed to [Semanti
 - tools -> 0.34.3
 - algorithms -> 0.14.2
 - pingprocessing -> 0.18.1
+- widgets -> 0.2.2
 
 ## Improvements
 - working towards implementing raw_deteciton_interface for pingbottom and pingwatercolumn
+- widgets: fix pingviewer improvements
 
 ## Maintanance
 - update magic_enum -> 0.10.0
