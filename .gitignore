@@ -221,3 +221,7 @@ cython_debug/
 # header include exploration artefacts
 header-logs/
 */header-logs/*
+
+# LTO incremental cache (sibling of builddir)
+lto_cache/
+*/lto_cache/

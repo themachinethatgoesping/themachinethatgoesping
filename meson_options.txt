@@ -11,4 +11,6 @@
  
  option('dynamic_boost', type : 'feature', value : 'disabled', description : 'Use dynamic boost libraries instead of static ones', yield : true)
  option('force_openmp', type : 'feature', value : 'disabled', description : 'Force the use of openmp', yield : true)
+ option('use_lto', type : 'boolean', value : true, description : 'Enable link-time optimization (master switch). Uses meson b_lto/b_lto_mode=thin: ThinLTO for clang/clang-cl, incremental -flto for gcc, with a persistent lto_cache next to the build dir. Threads: b_lto_threads (0=auto). Disable with -Duse_lto=false.', yield : true)
+ option('lto_cache', type : 'boolean', value : true, description : 'When use_lto is on, keep a persistent incremental LTO cache next to the build dir (gcc -flto-incremental / clang ThinLTO cache) for fast re-links. Set -Dlto_cache=false to use LTO without the cache (recommended for CI / fresh builds).', yield : true)
   

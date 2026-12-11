@@ -131,7 +131,7 @@ jobs:
 
     - name: Cache Boost
       id: cache-boost
-      uses: actions/cache@v3
+      uses: actions/cache@v4
       with:
         path: c:\Boost
         key: windows-${{matrix.toolset}}-boost-${{matrix.boost-version}}-${{matrix.boost-modules}}
@@ -173,8 +173,9 @@ jobs:
     - name: Build abi3 wheel
       run: |
         # build the abi3 wheel (cp312-abi3, works on all Python >= 3.12)
+        # LTO on by default; skip the persistent incremental LTO cache in CI.
         New-Item -ItemType Directory -Force -Path dist
-        pip wheel -w dist . --config-settings="builddir=b" --config-settings="setup-args=-Dcpp_std=c++latest" --no-deps -v --no-build-isolation --no-cache-dir
+        pip wheel -w dist . --config-settings="builddir=b" --config-settings="setup-args=-Dcpp_std=c++latest" --config-settings="setup-args=-Dlto_cache=false" --no-deps -v --no-build-isolation --no-cache-dir
 
     - name: Repair and install wheel
       run: |

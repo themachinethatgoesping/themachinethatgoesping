@@ -11,7 +11,7 @@ from typing import Union
 import numpy
 
 
-HAS_PYPROJ: bool = False
+HAS_PYPROJ: bool = True
 
 HAS_AFFINE: bool = True
 
