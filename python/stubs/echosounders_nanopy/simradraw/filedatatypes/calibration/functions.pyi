@@ -19,11 +19,11 @@ def hann_f(length: int) -> Annotated[NDArray[numpy.float32], dict(shape=(None,),
       value {1}
 
     Args:
-        length:  Number of samples L in the window [1]
+        length: Number of samples L in the window [1]
 
     Template Args:
-        t_xtensor_val:  1D xtensor-like container with nested value_type
-                        (e.g., xt::xtensor_float_1)
+        t_xtensor_val: 1D xtensor-like container with nested value_type
+                       (e.g., xt::xtensor_float_1)
 
     Returns:
         t_xtensor_val Window weights of shape {L} in range [0, 1]
@@ -34,21 +34,20 @@ def create_linear_chirp_signal_f(f0: float, f1: float, pulse_duration: float, sa
     Create a sampled linear chirp signal and its time vector.
 
     Args:
-        f0:  Start frequency [Hz]
-        f1:  End frequency [Hz]
-        pulse_duration:  Pulse duration τ [s]
-        sampling_frequency:  Sampling frequency fs [Hz] (default 1.5 MHz)
-        start_phase_degrees:  Start phase in degrees (converted internally
-                              to radians, default 0)
+        f0: Start frequency [Hz]
+        f1: End frequency [Hz]
+        pulse_duration: Pulse duration τ [s]
+        sampling_frequency: Sampling frequency fs [Hz] (default 1.5 MHz)
+        start_phase_degrees: Start phase in degrees (converted internally
+                             to radians, default 0)
 
     Template Args:
-        t_xtensor_val:  1D xtensor-like container to hold times and
-                        samples (value_type is float/double)
+        t_xtensor_val: 1D xtensor-like container to hold times and samples
+                       (value_type is float/double)
 
     Returns:
         std::pair_t_xtensor_val_t_xtensor_val First: times t [s], shape
-            {nsamples} Second: amplitudes y = sin(phi(t)), shape
-            {nsamples}
+        {nsamples} Second: amplitudes y = sin(phi(t)), shape {nsamples}
     """
 
 def generate_transmit_pulse_f(f0: float, f1: float, pulse_duration: float, slope_factor: float, sampling_frequency: float = 1500000, start_phase_degrees: float = 0) -> typing.Any:
@@ -60,37 +59,31 @@ def generate_transmit_pulse_f(f0: float, f1: float, pulse_duration: float, slope
     and end of the pulse.
 
     Args:
-        f0:  Start frequency [Hz]
-        f1:  End frequency [Hz]
-        pulse_duration:  Pulse duration τ [s]
-        slope_factor:  Proportion of the pulse that is windowed by each
-                       half of the window. E.g. slope_factor = 0.5 use the
-                       first half to ramp amplitudes up and the second
-                       half to ramp them down. slope_factor = 0.1 would
-                       use 10% of the pulse duration to ramp up and the
-                       last 10% to ramp down.
-        sampling_frequency:  Sampling frequency fs [Hz] (default 1.5 Mhz)
-        start_phase_degrees:  Start phase in degrees (default 0)
+        f0: Start frequency [Hz]
+        f1: End frequency [Hz]
+        pulse_duration: Pulse duration τ [s]
+        slope_factor: Proportion of the pulse that is windowed by each
+                      half of the window. E.g. slope_factor = 0.5 use the
+                      first half to ramp amplitudes up and the second half
+                      to ramp them down. slope_factor = 0.1 would use 10%
+                      of the pulse duration to ramp up and the last 10% to
+                      ramp down.
+        sampling_frequency: Sampling frequency fs [Hz] (default 1.5 Mhz)
+        start_phase_degrees: Start phase in degrees (default 0)
 
     Template Args:
-        t_xtensor_val:  1D xtensor-like container to hold times and
-                        samples (value_type is float/double)
+        t_xtensor_val: 1D xtensor-like container to hold times and samples
+                       (value_type is float/double)
 
     Returns:
         std::pair_t_xtensor_val_t_xtensor_val First: times t [s], shape
-            {nsamples} Second: windowed chirp amplitudes y, shape
-            {nsamples}
+        {nsamples} Second: windowed chirp amplitudes y, shape {nsamples}
 
+    See also:
+        compute_hann_window_weights
 
-
-    $See also:
-
-    compute_hann_window_weights
-
-
-    $See also:
-
-    create_linear_chirp_signal
+    See also:
+        create_linear_chirp_signal
     """
 
 @overload
@@ -123,11 +116,11 @@ def hann_d(length: int) -> Annotated[NDArray[numpy.float64], dict(shape=(None,),
       value {1}
 
     Args:
-        length:  Number of samples L in the window [1]
+        length: Number of samples L in the window [1]
 
     Template Args:
-        t_xtensor_val:  1D xtensor-like container with nested value_type
-                        (e.g., xt::xtensor_float_1)
+        t_xtensor_val: 1D xtensor-like container with nested value_type
+                       (e.g., xt::xtensor_float_1)
 
     Returns:
         t_xtensor_val Window weights of shape {L} in range [0, 1]
@@ -138,21 +131,20 @@ def create_linear_chirp_signal_d(f0: float, f1: float, pulse_duration: float, sa
     Create a sampled linear chirp signal and its time vector.
 
     Args:
-        f0:  Start frequency [Hz]
-        f1:  End frequency [Hz]
-        pulse_duration:  Pulse duration τ [s]
-        sampling_frequency:  Sampling frequency fs [Hz] (default 1.5 MHz)
-        start_phase_degrees:  Start phase in degrees (converted internally
-                              to radians, default 0)
+        f0: Start frequency [Hz]
+        f1: End frequency [Hz]
+        pulse_duration: Pulse duration τ [s]
+        sampling_frequency: Sampling frequency fs [Hz] (default 1.5 MHz)
+        start_phase_degrees: Start phase in degrees (converted internally
+                             to radians, default 0)
 
     Template Args:
-        t_xtensor_val:  1D xtensor-like container to hold times and
-                        samples (value_type is float/double)
+        t_xtensor_val: 1D xtensor-like container to hold times and samples
+                       (value_type is float/double)
 
     Returns:
         std::pair_t_xtensor_val_t_xtensor_val First: times t [s], shape
-            {nsamples} Second: amplitudes y = sin(phi(t)), shape
-            {nsamples}
+        {nsamples} Second: amplitudes y = sin(phi(t)), shape {nsamples}
     """
 
 def generate_transmit_pulse_d(f0: float, f1: float, pulse_duration: float, slope_factor: float, sampling_frequency: float = 1500000, start_phase_degrees: float = 0) -> typing.Any:
@@ -164,35 +156,29 @@ def generate_transmit_pulse_d(f0: float, f1: float, pulse_duration: float, slope
     and end of the pulse.
 
     Args:
-        f0:  Start frequency [Hz]
-        f1:  End frequency [Hz]
-        pulse_duration:  Pulse duration τ [s]
-        slope_factor:  Proportion of the pulse that is windowed by each
-                       half of the window. E.g. slope_factor = 0.5 use the
-                       first half to ramp amplitudes up and the second
-                       half to ramp them down. slope_factor = 0.1 would
-                       use 10% of the pulse duration to ramp up and the
-                       last 10% to ramp down.
-        sampling_frequency:  Sampling frequency fs [Hz] (default 1.5 Mhz)
-        start_phase_degrees:  Start phase in degrees (default 0)
+        f0: Start frequency [Hz]
+        f1: End frequency [Hz]
+        pulse_duration: Pulse duration τ [s]
+        slope_factor: Proportion of the pulse that is windowed by each
+                      half of the window. E.g. slope_factor = 0.5 use the
+                      first half to ramp amplitudes up and the second half
+                      to ramp them down. slope_factor = 0.1 would use 10%
+                      of the pulse duration to ramp up and the last 10% to
+                      ramp down.
+        sampling_frequency: Sampling frequency fs [Hz] (default 1.5 Mhz)
+        start_phase_degrees: Start phase in degrees (default 0)
 
     Template Args:
-        t_xtensor_val:  1D xtensor-like container to hold times and
-                        samples (value_type is float/double)
+        t_xtensor_val: 1D xtensor-like container to hold times and samples
+                       (value_type is float/double)
 
     Returns:
         std::pair_t_xtensor_val_t_xtensor_val First: times t [s], shape
-            {nsamples} Second: windowed chirp amplitudes y, shape
-            {nsamples}
+        {nsamples} Second: windowed chirp amplitudes y, shape {nsamples}
 
+    See also:
+        compute_hann_window_weights
 
-
-    $See also:
-
-    compute_hann_window_weights
-
-
-    $See also:
-
-    create_linear_chirp_signal
+    See also:
+        create_linear_chirp_signal
     """

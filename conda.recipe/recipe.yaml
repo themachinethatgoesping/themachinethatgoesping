@@ -23,73 +23,46 @@ build:
   python:
     version_independent: true
   script:
-    - if: linux
+    - if: unix
       then:
-        - export CFLAGS="${CFLAGS//-O2/}"
-        - export CXXFLAGS="${CXXFLAGS//-O2/}"
-        - export CPPFLAGS="-I$PREFIX/include $CPPFLAGS"
-        - export LDFLAGS="-L$PREFIX/lib $LDFLAGS"
-        - export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig:$PKG_CONFIG_PATH"
+        - export CPPFLAGS="-I$PREFIX/include $CPPFLAGS" # [unix]
+        - export LDFLAGS="-L$PREFIX/lib $LDFLAGS" # [unix]
+        - export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig:$PKG_CONFIG_PATH" # [unix]
         # Build Boost statically (only the libraries we need) with the same conda
         # compiler as the project, so the extensions carry NO runtime libboost
         # dependency. Config (version + libraries) lives at the top of get_boost.py.
-        - ${{ PYTHON }} conda.recipe/get_boost.py --prefix "$SRC_DIR/boost_static"
-        - export BOOST_ROOT="$SRC_DIR/boost_static"
-
+        - ${{ PYTHON }} conda.recipe/get_boost.py --prefix "$SRC_DIR/boost_static" # [unix]
+        - export BOOST_ROOT="$SRC_DIR/boost_static" # [unix]
+        
         # --no-deps: build only from conda host/run deps, never pull runtime deps from PyPI
-        - ${{ PYTHON }} -m pip install . --no-deps --no-build-isolation -v
-          --config-settings=setup-args="-Doptimization=3"
-          --config-settings=setup-args="-Db_lto=false"
-          --config-settings=setup-args="-Dunity=on"
-          --config-settings=setup-args="-Dunity_size=999999999"
-          --config-settings=setup-args="-Ddynamic_boost=disabled"
-          --config-settings=setup-args="-Dforce_openmp=enabled"
-
-    - if: osx
-      then:
-        - export MACOSX_DEPLOYMENT_TARGET=15.0
-        - export CFLAGS="${CFLAGS//-O2/}"
-        - export CXXFLAGS="-stdlib=libc++ ${CXXFLAGS//-O2/} -D_LIBCPP_DISABLE_AVAILABILITY"
-        - export CPPFLAGS="-I$PREFIX/include $CPPFLAGS"
-        - export LDFLAGS="-L$PREFIX/lib -undefined dynamic_lookup -Wl,-no_fixup_chains -Wl,-dead_strip"
-        - export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig:$PKG_CONFIG_PATH"
-        - ${{ PYTHON }} conda.recipe/get_boost.py --prefix "$SRC_DIR/boost_static"
-        - export BOOST_ROOT="$SRC_DIR/boost_static"
-
-        - ${{ PYTHON }} -m pip install . --no-deps --no-build-isolation -v
-          --config-settings=setup-args="-Doptimization=3"
-          --config-settings=setup-args="-Db_lto=false"
-          --config-settings=setup-args="-Dunity=on"
-          --config-settings=setup-args="-Dunity_size=999999999"
-          --config-settings=setup-args="-Ddynamic_boost=disabled"
-          --config-settings=setup-args="-Dforce_openmp=enabled"
-
+        - ${{ PYTHON }} -m pip install . --no-deps --no-build-isolation -v --config-settings=setup-args="-Dunity=on" --config-settings=setup-args="-Dunity_size=999999999" --config-settings=setup-args="-Ddynamic_boost=disabled" --config-settings=setup-args="-Dforce_openmp=enabled" --config-settings=setup-args="-Doptimization=3" --config-settings=setup-args="-Db_lto=false"
     - if: win
       then:
         - set CC=clang-cl
         - set CXX=clang-cl
-        - set CC_LD=lld
-        - set CXX_LD=lld
-        - set CXXFLAGS=%CXXFLAGS% /EHsc
-        - set AR=llvm-lib
-        - set PATH=%PREFIX%\Library\bin;%PATH%
-        - set INCLUDE=%PREFIX%\Library\include;%INCLUDE%
-        - set LIB=%PREFIX%\Library\lib;%LIB%
+        - set CXXFLAGS=%CXXFLAGS% /EHsc #split in two lines to avoid issues with the conda build system
+        - set AR=llvm-lib # Add this line - use LLVM archiver instead of lib.exe
+        - set PATH=%PREFIX%\Library\bin;%PATH% # [win]
+        - set INCLUDE=%PREFIX%\Library\include;%INCLUDE% # [win]
+        - set LIB=%PREFIX%\Library\lib;%LIB% # [win]
         # Build Boost statically with clang-cl + llvm-lib (matches the project ABI,
         # see get_boost.py). CC/CXX/AR above select the toolchain; PATH exposes
         # clang-cl/llvm-lib. No runtime libboost dependency results.
-        - ${{ PYTHON }} conda.recipe\get_boost.py --prefix %SRC_DIR%\boost_static
-        - set BOOST_ROOT=%SRC_DIR%\boost_static
-        - curl -L https://githubusercontent.com -o ninja.exe
-        - set NINJA=%CD%\ninja.exe
-        - ${{ PYTHON }} -m pip install . --no-deps --no-build-isolation -v
-          --config-settings=setup-args="-Doptimization=3"
-          --config-settings=setup-args="-Db_lto=false"
-          --config-settings=setup-args="-Dunity=on"
-          --config-settings=setup-args="-Dunity_size=999999999"
-          --config-settings=setup-args="-Ddynamic_boost=disabled"
-          --config-settings=setup-args="-Dforce_openmp=enabled"
-          --config-settings=setup-args="-Dcpp_std=c++latest"
+        - ${{ PYTHON }} conda.recipe\get_boost.py --prefix %SRC_DIR%\boost_static # [win]
+        - set BOOST_ROOT=%SRC_DIR%\boost_static # [win]
+        - curl -L https://raw.githubusercontent.com/themachinethatgoesping/tools/main/ninja-windows/ninja.exe -o ninja.exe # [win]
+        - set NINJA=%CD%\ninja.exe # [win]
+        - ${{ PYTHON }} -m pip install . --no-deps --no-build-isolation -v --config-settings=setup-args="-Dunity=on" --config-settings=setup-args="-Dunity_size=999999999" --config-settings=setup-args="-Ddynamic_boost=disabled" --config-settings=setup-args="-Dforce_openmp=enabled" --config-settings=setup-args="-Dcpp_std=c++latest"  --config-settings=setup-args="-Doptimization=3" --config-settings=setup-args="-Db_lto=false"
+
+    - if: osx
+      then:
+        - export CXXFLAGS="-stdlib=libc++ $CXXFLAGS" # [osx]
+        - export LDFLAGS="-undefined dynamic_lookup -Wl,-no_fixup_chains -Wl,-dead_strip"
+        - export CXXFLAGS="${CXXFLAGS} -D_LIBCPP_DISABLE_AVAILABILITY" # [osx]
+
+    - if: osx
+      then:
+        - ${{ PYTHON }} -m pip install . --no-deps --no-build-isolation -v --config-settings=setup-args="-Dunity=on" --config-settings=setup-args="-Dunity_size=999999999" --config-settings=setup-args="-Ddynamic_boost=disabled" --config-settings=setup-args="-Dforce_openmp=enabled"  --config-settings=setup-args="-Doptimization=3" --config-settings=setup-args="-Db_lto=false"
 
 
 
