@@ -85,7 +85,7 @@ jobs:
     
     - name: configure meson
       run: |
-        meson setup builddir -Dpython.install_env=auto -Dlto_cache=false
+        meson setup builddir -Dpython.install_env=auto -Duse_lto=false
 
     - name: compile project
       run: meson compile -C builddir/

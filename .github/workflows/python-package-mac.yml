@@ -116,8 +116,8 @@ jobs:
       - name: Build abi3 wheel
         run: |
           # build the abi3 wheel (cp312-abi3, works on all Python >= 3.12)
-          # LTO on by default; skip the persistent incremental LTO cache in CI.
-          BOOST_ROOT=$(brew --prefix boost) ${{ env.FLAGS }} ${{ env.ARCH }} pip wheel -w dist . --no-deps -v --config-settings="builddir=pybuild" --config-settings="setup-args=-Dlto_cache=false"
+          # LTO on by default locally; deactivate it in CI (fast builds, avoids LTO+unity issues).
+          BOOST_ROOT=$(brew --prefix boost) ${{ env.FLAGS }} ${{ env.ARCH }} pip wheel -w dist . --no-deps -v --config-settings="builddir=pybuild" --config-settings="setup-args=-Duse_lto=false"
 
       - name: Repair and install wheel
         run: |

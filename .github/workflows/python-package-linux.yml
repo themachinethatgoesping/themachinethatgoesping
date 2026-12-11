@@ -104,9 +104,9 @@ jobs:
         # enable gcc-15 (requires updated manylinux)
         scl enable gcc-toolset-15 bash
         # build the abi3 wheel (cp312-abi3, works on all Python >= 3.12)
-        # LTO is on by default; disable the persistent incremental LTO cache in CI
-        # (a fresh runner never benefits from it) — see top-level meson.build.
-        python3.12 -m build -w -Cbuilddir=pybuild -Csetup-args=-Dlto_cache=false
+        # LTO is on by default locally; deactivate it in CI (keeps CI builds fast and avoids the
+        # gcc full-LTO + unity Catch2 link issue). See top-level meson.build.
+        python3.12 -m build -w -Cbuilddir=pybuild -Csetup-args=-Duse_lto=false
         # repair with auditwheel (keeps the abi3 tag, adds the manylinux tag)
         auditwheel repair ./dist/*
 
