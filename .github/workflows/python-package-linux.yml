@@ -102,7 +102,7 @@ jobs:
     - name: Build and repair abi3 wheel
       run: |
         # enable gcc-15 (requires updated manylinux)
-        scl enable gcc-toolset-15 bash
+        scl enable gcc-toolset-16 bash
         # build the abi3 wheel (cp312-abi3, works on all Python >= 3.12)
         # LTO is on by default locally; deactivate it in CI (keeps CI builds fast and avoids the
         # gcc full-LTO + unity Catch2 link issue). See top-level meson.build.
