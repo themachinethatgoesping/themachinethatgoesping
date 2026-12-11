@@ -64,6 +64,9 @@ with names `"<Class>"` (`datastreams::MappedFileStream`) and `"<Class>_stream"` 
   `tools::nanobind_helper::make_option_class<o_X>(subm, "<Class>_o_X")` (needs `enumhelper.hpp`).
   `make_option_class` registers the implicit `str`/`int`/enum→`o_X` constructors; a plain `nb::enum_`
   argument only accepts an int or an enum member, **never a string**.
+  - `make_option_class<o_X>` registers each C++ type **once** (first caller wins; later calls for the
+    same type are no-ops) via a trivially-destructible `static bool` guard — **not** a `static
+    nb::class_` (that aborts at interpreter exit on Python ≥ 3.15; see "Abort at interpreter exit").
 - A Python method that takes an identifier (e.g. `datagrams(type)`) should take **`o_X` and
   `switch (type.value)`**, so callers pass the enum, the record number, the name or the alt-name string
   interchangeably; pass `type` straight to the C++ `datagrams<T>(id)` (implicit convert).
@@ -159,6 +162,43 @@ transitive or unity-build include. Common ones: `<nanobind/stl/optional.h>` (`st
 `src/nanomodule/py_datatypes/i_ping.hpp` for `get_geolocation(..., = std::nullopt)` (it was the only
 `std::optional` binding missing the header → Windows `bad cast` at `I_Ping` init). To audit, grep for
 `std::<type>` / `= std::nullopt` in `src/nanomodule` and confirm each such file includes its caster.
+
+## Abort at interpreter **exit** (`...GIL was not held!`) → never hold a nanobind object in `static`/global storage
+A **`Critical nanobind error: attempted to change the reference count of a Python object or to call
+into Python while the GIL was not held!`** followed by **SIGABRT** — fired *after* your code ran (at
+`import` / `meson install` **stubgen** / plain process exit, exit code `-6`/134), **not** at bind time
+— is a **nanobind owning object living in `static`/global storage**. Notably it only started aborting
+on **Python ≥ 3.15**.
+- **Mechanism:** a function-local or namespace `static` of an *owning* nanobind type
+  (`nb::object`, **`nb::class_`**, `nb::enum_`, `nb::module_`, an owning `nb::handle`, …) has its
+  destructor run during **C++ static teardown** (`__cxa_atexit` → `__run_exit_handlers`), i.e. **after
+  `Py_FinalizeEx`**. Python ≥ 3.15 has already detached the thread state by then, so the destructor's
+  `Py_XDECREF` trips nanobind's GIL assertion (`detail::fail_gil`). The project builds **release +
+  `b_ndebug=false`** (assertions ON, see tmtgp-build-and-test), so the assertion is live; pre-3.15 the
+  same decref was UB that merely happened not to abort.
+- **Not numpy / not xtensor.** The import may pull in numpy for unrelated reasons; that is a red
+  herring. The trigger is the static nanobind object.
+- **Localizing it:** the faulting `.so` is the **last one loaded** (its static dtors run first — e.g.
+  `echosounders_nanopy` even for a static in a header compiled into *every* module). The module is
+  stripped (`-Wl,-s` from the nanobind packagefile), so to symbolize: `ninja -t commands <module.so>`,
+  **relink reusing the same `.o`s with `-Wl,-s` removed** to a `*_dbg.so`, load it standalone via
+  `importlib.util.spec_from_file_location("<realname>", "<dbg.so>")` (bypasses the package
+  `__init__`), and `gdb -batch -ex run -ex bt`. Frame #6 names the offending `~class_<...>()` /
+  `nb::object` dtor.
+- **The rule (prevention):** **never store an owning nanobind object in `static`/global/namespace
+  scope.** Instead:
+  - a **local** (destroyed at function return during module init, while the GIL is held) — this is how
+    a normal `nb::class_<T>(m,"T").def(...)` temporary already behaves; the registered type stays alive
+    because the **module owns it**;
+  - for a **cached import**, an intentionally **leaked borrowed handle**:
+    `static const nb::handle np = nb::module_::import_("numpy").release();` (`.release()` ⇒ never
+    `Py_DECREF`'d);
+  - for **register-once dedup** (same C++ type bound from several TUs), guard with a
+    *trivially-destructible* `static bool registered` + early-return, keeping the `nb::class_` a
+    **local**.
+  Reference fix: `tools_nanobind/enumhelper.hpp` `make_option_class` was `static auto enum_class =
+  nb::class_<T_OPTION>(...)` → changed to a `static bool` guard + local `enum_class` (identical
+  first-caller-wins behavior, no exit-time decref).
 
 ## `boost::flyweight` across module boundaries → **MUST** be `intermodule_holder` (never shared_ptr / value)
 `boost::flyweight<T>` is used deliberately throughout theping (sensor configuration, navigation

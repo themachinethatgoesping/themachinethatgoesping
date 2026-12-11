@@ -42,6 +42,8 @@ from themachinethatgoesping.widgets.combinedviewer_core import (
 )
 
 
+SHARED_COLORMAPS: list = ...
+
 class CombinedViewerQt(PySide6.QtWidgets.QMainWindow):
     """
     QMainWindow hosting multiple embedded viewer instances.

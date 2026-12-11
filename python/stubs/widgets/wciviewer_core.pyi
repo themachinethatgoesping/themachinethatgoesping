@@ -120,6 +120,9 @@ class WCICore:
 
     def on_global_color_change(self) -> None: ...
 
+    def set_colormap(self, cmap: str) -> None:
+        """Change the colormap at runtime and re-apply it to every slot."""
+
     def on_global_param_change(self) -> None: ...
 
     def on_video_format_change(self, fmt: str) -> None: ...

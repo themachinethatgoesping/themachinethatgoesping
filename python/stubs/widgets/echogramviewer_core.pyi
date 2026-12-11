@@ -187,6 +187,11 @@ class EchogramCore:
 
     def on_global_color_change(self) -> None: ...
 
+    def set_colormap(self, cmap: str) -> None:
+        """
+        Change the background colormap at runtime and re-apply it to the slots.
+        """
+
     def on_colorbar_layer_change(self, new_layer: str) -> None: ...
 
     def show_single(self, echogram_name: str) -> None: ...

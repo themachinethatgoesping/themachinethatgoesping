@@ -13,6 +13,10 @@ the viewers' own ``connect_*`` or ``core.connect_*`` methods directly.
 import dataclasses
 
 
+__conditional_annotations__: set = ...
+
+SHARED_COLORMAPS: list = ...
+
 class ViewerEntry:
     """One viewer inside the combined window."""
 
@@ -54,3 +58,19 @@ class CombinedViewerCore:
 
     @property
     def entries(self) -> List[ViewerEntry]: ...
+
+    def apply_render(self, *, vmin: Optional[float] = None, vmax: Optional[float] = None, colormap: Optional[str] = None, crosshair: Optional[bool] = None) -> None:
+        """
+        Propagate shared render settings to every registered viewer.
+
+        Only settings a viewer actually exposes are applied (``vmin`` / ``vmax``
+        / ``crosshair`` via its control panel, ``colormap`` via its core's
+        ``set_colormap``), so a viewer lacking a given control is skipped. This
+        is a one-way master override; each viewer keeps its own controls.
+        """
+
+    def render_defaults(self) -> dict:
+        """
+        Best-effort initial values for the shared render controls, taken from
+        the first registered viewer that provides each setting.
+        """

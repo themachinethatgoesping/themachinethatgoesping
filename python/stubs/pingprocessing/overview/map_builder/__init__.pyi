@@ -56,8 +56,8 @@ from themachinethatgoesping.pingprocessing.overview.map_builder.tile_builder imp
 )
 
 
-TILE_SOURCES: dict = ...
+TILE_SOURCES: dict = {}
 
-OVERLAY_SOURCES: dict = ...
+OVERLAY_SOURCES: dict = {}
 
 __all__: list = ['MapCoordinateSystem', 'BoundingBox', 'MapBuilder', 'MapLayer', 'MapDataBackend', 'GeoTiffBackend', 'TileBuilder', 'TileSource', 'TILE_SOURCES', 'OVERLAY_SOURCES', 'list_available_sources', 'list_overlay_sources']

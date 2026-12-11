@@ -35,13 +35,13 @@ from themachinethatgoesping.pingprocessing.overview.map_builder.coordinate_syste
 
 __conditional_annotations__: set = ...
 
-HAS_TILES: bool = True
+HAS_TILES: bool = False
 
 DEFAULT_N_CONNECTIONS: int = 16
 
-TILE_SOURCES: dict = ...
+TILE_SOURCES: dict = {}
 
-OVERLAY_SOURCES: dict = ...
+OVERLAY_SOURCES: dict = {}
 
 def list_available_sources() -> List[str]:
     """List the names of the available pre-defined (base) tile sources."""

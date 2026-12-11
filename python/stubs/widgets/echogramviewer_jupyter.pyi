@@ -16,7 +16,8 @@ from themachinethatgoesping.widgets.control_jupyter import (
     create_jupyter_control as create_jupyter_control
 )
 from themachinethatgoesping.widgets.control_spec import (
-    DropdownSpec as DropdownSpec
+    DropdownSpec as DropdownSpec,
+    grid_layout_options as grid_layout_options
 )
 from themachinethatgoesping.widgets.echogramviewer_core import (
     EchogramCore as EchogramCore,
@@ -27,8 +28,6 @@ from themachinethatgoesping.widgets.tqdmwidget import (
     TqdmWidget as TqdmWidget
 )
 
-
-GRID_LAYOUTS: list = ...
 
 ECHO_RENDER_SPECS: list = ...
 

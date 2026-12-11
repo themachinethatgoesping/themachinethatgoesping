@@ -361,6 +361,15 @@ WCI_VALUE_CHOICES: list = ...
 
 GRID_LAYOUTS: list = ...
 
+def grid_layout_options(initial_grid: Optional[Tuple[int, int]] = None) -> List[Tuple[str, Tuple[int, int]]]:
+    """
+    Return ``(label, (rows, cols))`` option tuples for the grid dropdown.
+
+    If *initial_grid* is not already one of the predefined layouts it is
+    appended, so the control can display any programmatically chosen grid
+    (otherwise the dropdown silently falls back to its first option).
+    """
+
 WCI_RENDER_SPECS: list = ...
 
 WCI_STACK_SPECS: list = ...

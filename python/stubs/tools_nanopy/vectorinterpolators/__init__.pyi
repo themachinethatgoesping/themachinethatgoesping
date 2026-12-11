@@ -30,8 +30,8 @@ class t_extr_mode(enum.Enum):
 
     nan = 1
     """
-    return NaN if x value exceeds boundaries of internal vector (only for
-    floating point types)
+    throw out_of_range exception if x value exceeds boundaries of internal
+    vector
     """
 
 class o_extr_mode:

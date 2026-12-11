@@ -24,7 +24,8 @@ from themachinethatgoesping.widgets.control_qt import (
     create_qt_control as create_qt_control
 )
 from themachinethatgoesping.widgets.control_spec import (
-    DropdownSpec as DropdownSpec
+    DropdownSpec as DropdownSpec,
+    grid_layout_options as grid_layout_options
 )
 from themachinethatgoesping.widgets.echogramviewer_core import (
     EchogramCore as EchogramCore,
@@ -35,8 +36,6 @@ from themachinethatgoesping.widgets.wciviewer_qt import (
     _QtProgressBar as _QtProgressBar
 )
 
-
-GRID_LAYOUTS: list = ...
 
 ECHO_RENDER_SPECS: list = ...
 

@@ -34,6 +34,8 @@ from themachinethatgoesping.widgets.combinedviewer_core import (
 )
 
 
+SHARED_COLORMAPS: list = ...
+
 class CombinedViewerJupyter:
     """Jupyter combined viewer hosting multiple embedded viewer instances."""
 

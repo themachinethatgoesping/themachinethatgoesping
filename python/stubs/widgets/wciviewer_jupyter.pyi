@@ -16,7 +16,8 @@ from themachinethatgoesping.widgets.control_jupyter import (
 )
 from themachinethatgoesping.widgets.control_spec import (
     DropdownSpec as DropdownSpec,
-    IntSliderSpec as IntSliderSpec
+    IntSliderSpec as IntSliderSpec,
+    grid_layout_options as grid_layout_options
 )
 from themachinethatgoesping.widgets.tqdmwidget import (
     TqdmWidget as TqdmWidget
@@ -30,8 +31,6 @@ from themachinethatgoesping.widgets.wciviewer_core import (
     normalise_channels as normalise_channels
 )
 
-
-GRID_LAYOUTS: list = ...
 
 WCI_MISC_SPECS: list = ...
 

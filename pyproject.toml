@@ -46,7 +46,7 @@ dependencies = [
     "nanobind-backend>=1.0",
     "numba",
     "matplotlib",
-    "numpy>=1.26.0",
+    "numpy>=2.0.0",
     "tqdm",
     "rasterio>=1.3.10",
     "ipywidgets",
