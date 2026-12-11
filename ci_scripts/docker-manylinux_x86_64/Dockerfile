@@ -24,7 +24,7 @@ RUN yum install -y git git-lfs
 RUN yum install -y bzip2 curl zlib
 RUN yum install -y pkgconfig cmake
 #RUN yum install -y proj
-RUN yum install -y gcc-toolset-15
+RUN yum install -y gcc-toolset-16
 # Required for PySide6/pyqtgraph during testing
 RUN yum install -y libxkbcommon libxkbcommon-x11
 
