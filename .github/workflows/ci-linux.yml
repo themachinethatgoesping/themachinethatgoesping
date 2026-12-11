@@ -108,7 +108,7 @@ jobs:
         sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-16 140
 
     - name: configure meson
-      run: meson setup builddir -Dunity=on -Dunity_size=9999999 -Dpython.install_env=auto -Dprefix=/usr/ --default-library=static -Duse_lto=false;
+      run: meson setup builddir -Dunity=on -Dunity_size=9999999 -Dpython.install_env=auto -Dprefix=/usr/ --default-library=static -Db_lto=false;
 
     - name: compile project
       run: meson compile -C builddir/

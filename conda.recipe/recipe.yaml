@@ -39,7 +39,7 @@ build:
         # --no-deps: build only from conda host/run deps, never pull runtime deps from PyPI
         - ${{ PYTHON }} -m pip install . --no-deps --no-build-isolation -v
           --config-settings=setup-args="-Doptimization=3"
-          --config-settings=setup-args="-Duse_lto=false"
+          --config-settings=setup-args="-Db_lto=false"
           --config-settings=setup-args="-Dunity=on"
           --config-settings=setup-args="-Dunity_size=999999999"
           --config-settings=setup-args="-Ddynamic_boost=disabled"
@@ -58,7 +58,7 @@ build:
 
         - ${{ PYTHON }} -m pip install . --no-deps --no-build-isolation -v
           --config-settings=setup-args="-Doptimization=3"
-          --config-settings=setup-args="-Duse_lto=false"
+          --config-settings=setup-args="-Db_lto=false"
           --config-settings=setup-args="-Dunity=on"
           --config-settings=setup-args="-Dunity_size=999999999"
           --config-settings=setup-args="-Ddynamic_boost=disabled"
@@ -84,7 +84,7 @@ build:
         - set NINJA=%CD%\ninja.exe
         - ${{ PYTHON }} -m pip install . --no-deps --no-build-isolation -v
           --config-settings=setup-args="-Doptimization=3"
-          --config-settings=setup-args="-Duse_lto=false"
+          --config-settings=setup-args="-Db_lto=false"
           --config-settings=setup-args="-Dunity=on"
           --config-settings=setup-args="-Dunity_size=999999999"
           --config-settings=setup-args="-Ddynamic_boost=disabled"
